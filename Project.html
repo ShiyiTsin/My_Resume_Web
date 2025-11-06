@@ -1,0 +1,294 @@
+<!DOCTYPE html>
+<html lang="de">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>Projekte - Shiyi Qin</title>
+  <style>
+    :root{
+      --content-max: 1000px;
+      --side-gap: 10px;
+      --content-width: min(100vw - 2*var(--side-gap), var(--content-max));
+      --card-radius: 10px;
+      --card-border: #e0e0e0;
+      --ink: #1d2226;
+      --brand: #0a66c2;
+      --muted: #666;
+      --accent: #35557a;
+    }
+    html{ scroll-behavior: smooth; }
+    body{
+      display:flex; margin:0; min-height:100vh;
+      font-family:Arial, sans-serif; line-height:1.66; color:var(--ink);
+      background:#f3f2ef; padding-top:80px; padding-left:240px;
+      -webkit-font-smoothing:antialiased; -moz-osx-font-smoothing:grayscale;
+    }
+    .header-bar{
+      position:fixed; top:0; left:0; right:0; height:60px; background:#fff;
+      border-bottom:1px solid var(--card-border); box-shadow:0 2px 8px rgba(0,0,0,.08);
+      display:flex; align-items:center; justify-content:center; z-index:999; padding:0 20px;
+    }
+    .header-title{ color:var(--brand); font-size:clamp(22px,4.6vw,32px); font-weight:800; margin:0; letter-spacing:.5px; }
+
+    .lang-btn{
+      padding:8px 16px; border:none; border-radius:8px; background:transparent;
+      color:var(--brand); font-size:14px; font-weight:600; cursor:pointer;
+      transition:all .3s ease; border:2px solid transparent;
+    }
+    .lang-btn:hover{ background:rgba(10,102,194,.1); transform:translateY(-1px); }
+    .lang-btn.active{ background:var(--brand); color:#fff; border-color:var(--brand); box-shadow:0 2px 8px rgba(10,102,194,.3); }
+
+    .sidebar{
+      position:fixed; top:80px; left:20px; width:200px; background:rgba(40,62,74,.95);
+      border-radius:12px; padding:16px; box-shadow:0 4px 12px rgba(0,0,0,.15);
+      backdrop-filter:blur(10px); border:none; z-index:1000;
+      max-height:calc(100vh - 120px); overflow-y:auto;
+    }
+    .sidebar-menu{ list-style:none; padding:0; margin:0; display:flex; flex-direction:column; gap:8px; }
+    .sidebar-link{
+      color:#fff; text-decoration:none; padding:12px 16px; border-radius:8px; font-weight:600; display:block;
+      transition:all .3s ease; border:2px solid transparent;
+    }
+    .sidebar-link:hover{ background:rgba(255,255,255,.15); transform:translateX(4px); }
+    .sidebar-link.active{ background:#335d7e; border-color:rgba(255,255,255,.3); box-shadow:0 2px 8px rgba(51,93,126,.4); }
+
+    .main-content{ flex:1; padding:20px 1.5rem 2rem 4rem; }
+    section{
+      max-width:var(--content-width); width:100%; box-sizing:border-box;
+      background:#fff; border:1px solid var(--card-border); border-radius:var(--card-radius);
+      box-shadow:0 2px 8px rgba(0,0,0,.08); padding:36px 32px; margin:0 0 24px 0; position:relative;
+    }
+    .section-header{
+      margin:0 0 20px 0; color:var(--brand); font-size:24px; font-weight:700;
+      border-bottom:2px solid var(--brand); padding-bottom:10px;
+    }
+    h1{ color:var(--brand); font-size:30px; margin:0 0 8px; font-weight:800; }
+    p{ margin:8px 0; font-size:16.5px; }
+
+    .project-title{ font-size:26px; font-weight:800; color:var(--ink); margin:6px 0 10px; }
+    .lead{ color:#2a2a2a; font-weight:600; }
+    .muted{ color:var(--muted); }
+
+    .video-grid{
+      display:grid; grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
+      gap:16px; margin-top:16px;
+    }
+    .video-card{
+      background:#fafafa; border:1px solid var(--card-border); border-radius:12px; padding:12px;
+      box-shadow:0 2px 6px rgba(0,0,0,.05);
+    }
+    .video-card h4{ margin:6px 0 10px; color:var(--accent); }
+    video{
+      width:100%; height:auto; border-radius:10px; display:block; outline:none;
+      background:#000;
+    }
+
+    .kpi-list{ display:flex; flex-wrap:wrap; gap:10px; margin:10px 0 0; padding:0; list-style:none; }
+    .kpi-list li{ background:rgba(10,102,194,.08); color:var(--brand); border:1px solid rgba(10,102,194,.15);
+      padding:6px 10px; border-radius:999px; font-size:14px; }
+
+    @media print{
+      body{ padding:0; }
+      .header-bar, .language-selector, .sidebar{ display:none !important; }
+      .main-content{ padding:0; }
+      section{ box-shadow:none; border:1px solid #bbb; page-break-inside:avoid; }
+    }
+    @media (max-width:1024px){ body{ padding-left:220px; } .sidebar{ width:180px; } }
+    @media (max-width:768px){
+      body{ flex-direction:column; padding-top:70px; padding-left:0; }
+      .header-bar{ height:50px; padding:0 15px; }
+      .sidebar{ position:relative; top:auto; left:auto; width:100%; max-height:none; margin:10px auto; }
+      .sidebar-menu{ flex-direction:row; flex-wrap:wrap; justify-content:center; gap:8px; }
+      .sidebar-link{ padding:10px 16px; font-size:14px; }
+      .main-content{ padding:16px 1.5rem; }
+      section{ max-width: calc(100vw - 2*var(--side-gap)); }
+    }
+
+    .language-selector { position: static; box-shadow: none; margin-bottom: 12px; }
+    .sidebar-lang {
+      display: flex; justify-content: space-between; gap: 6px;
+      background: rgba(255,255,255,.1); padding: 8px; border-radius: 8px;
+    }
+    .sidebar-lang .lang-btn {
+      flex: 1; padding: 8px 0; font-size: 13px; color: #fff;
+      border: 1px solid rgba(255,255,255,.25);
+    }
+    .sidebar-lang .lang-btn.active {
+      background:#fff; color:#2b4a60; border-color:#fff; box-shadow:none;
+    }
+  </style>
+</head>
+<body>
+  <div class="header-bar">
+    <h1 class="header-title" id="header-title">Resume</h1>
+  </div>
+
+  <nav class="sidebar" aria-label="Sections">
+    <div class="language-selector sidebar-lang" role="tablist" aria-label="Language switcher">
+      <button class="lang-btn active" data-lang="de" aria-selected="true">DE</button>
+      <button class="lang-btn" data-lang="en" aria-selected="false">EN</button>
+      <button class="lang-btn" data-lang="zh" aria-selected="false">中文</button>
+    </div>
+
+    <ul class="sidebar-menu">
+      <li class="sidebar-item"><a href="Resume.html" class="sidebar-link" id="nav-home">Startseite</a></li>
+      <li class="sidebar-item"><a href="#" class="sidebar-link active" id="nav-projects">Projekte</a></li>
+      <li class="sidebar-item"><a href="About_me.html" class="sidebar-link" id="nav-about">Über mich</a></li>
+    </ul>
+  </nav>
+
+  <div class="main-content">
+    <section>
+      <div class="section-header" id="projects-headline">Projekt</div>
+
+      <div class="project-title" id="proj-title">
+        4D HeadScan and analysis for context recognition
+      </div>
+
+      <p class="lead" id="proj-motivation">
+        Motivation — Insights to guide the development of smart head-worn devices. Previous work with static 3D headscans is inconclusive.
+      </p>
+      <p id="proj-specific">
+        Specifically, insights for the discernment of dynamic facial movements.
+      </p>
+      <p id="proj-goal">
+        Goal — Automated dynamic generation of facial movement and heat map. Evaluating heat map to propose sensors for context recognition.
+      </p>
+
+      <ul class="kpi-list" id="proj-kpis">
+        <li>Python · Open3D · NumPy · Matplotlib</li>
+        <li>(ICP)</li>
+        <li>Heatmap generation</li>
+      </ul>
+
+      <div class="section-header" style="margin-top:22px;" id="videos-title">Ergebnisse (Videos)</div>
+      <div class="video-grid">
+        <div class="video-card">
+          <h4 id="video1-title">Video 1</h4>
+          <video controls playsinline muted preload="metadata" poster="" id="video1">
+            <source src="Tester1.MP4" type="video/mp4">
+            您的浏览器不支持视频播放。
+          </video>
+        </div>
+        <div class="video-card">
+          <h4 id="video2-title">Video 2</h4>
+          <video controls playsinline muted preload="metadata" poster="" id="video2">
+            <source src="Tester2.MOV" type="video/quicktime">
+            <source src="Tester2.MOV#t=0.1" type="video/mp4">
+            您的浏览器不支持视频播放。
+          </video>
+        </div>
+        <div class="video-card">
+          <h4 id="video3-title">Video 3</h4>
+          <video controls playsinline muted preload="metadata" poster="" id="video3">
+            <source src="Tester3.MOV" type="video/quicktime">
+            <source src="Tester3.MOV#t=0.1" type="video/mp4">
+            您的浏览器不支持视频播放。
+          </video>
+        </div>
+      </div>
+    </section>
+  </div>
+
+  <script>
+    const i18n = {
+      de: {
+        header_title: "Lebenslauf",
+        nav_home: "Startseite",
+        nav_projects: "Projekte",
+        nav_about: "Über mich",
+        nav_contact: "Kontakt",
+        projects_headline: "Projekt",
+        proj_title: "4D HeadScan and analysis for context recognition",
+        proj_motivation: "Motivation — Einblicke zur Entwicklung smarter kopfgetragener Geräte. Frühere Arbeiten mit statischen 3D-Kopfscans sind nicht schlüssig.",
+        proj_specific: "Insbesondere Einblicke in die Unterscheidung dynamischer Gesichtsbewegungen.",
+        proj_goal: "Ziel — Automatisierte dynamische Generierung von Gesichtsbewegungen und Heatmap. Auswertung der Heatmap zur Sensorvorschläge für Context Recognition.",
+        videos_title: "Ergebnisse (Videos)",
+        video1_title: "Video 1",
+        video2_title: "Video 2",
+        video3_title: "Video 3"
+      },
+      en: {
+        header_title: "Resume",
+        nav_home: "Home",
+        nav_projects: "Projects",
+        nav_about: "About",
+        nav_contact: "Contact",
+        projects_headline: "Project",
+        proj_title: "4D HeadScan and analysis for context recognition",
+        proj_motivation: "Motivation — Insights to guide the development of smart head-worn devices. Previous work with static 3D headscans is inconclusive.",
+        proj_specific: "Specifically, insights for the discernment of dynamic facial movements.",
+        proj_goal: "Goal — Automated dynamic generation of facial movement and heat map. Evaluating heat map to propose sensors for context recognition.",
+        videos_title: "Results (Videos)",
+        video1_title: "Video 1",
+        video2_title: "Video 2",
+        video3_title: "Video 3"
+      },
+      zh: {
+        header_title: "个人简历",
+        nav_home: "首页",
+        nav_projects: "项目",
+        nav_about: "关于我",
+        nav_contact: "联系方式",
+        projects_headline: "项目",
+        proj_title: "4D 头部扫描与情境识别分析",
+        proj_motivation: "动机 —— 为智能头戴设备的开发提供洞见。以往基于静态 3D 头部扫描的研究结论并不充分。",
+        proj_specific: "特别是，针对动态面部表情/动作的可分辨性洞见。",
+        proj_goal: "目标 —— 自动化动态生成面部运动与热力图；基于热力图评估并提出用于情境识别的传感器布局建议。",
+        videos_title: "成果展示（视频）",
+        video1_title: "视频 1",
+        video2_title: "视频 2",
+        video3_title: "视频 3"
+      }
+    };
+
+    const buttons = document.querySelectorAll('.lang-btn');
+    function setLang(lang){
+      const t = i18n[lang] || i18n.de;
+      document.getElementById('header-title').textContent = t.header_title;
+      document.getElementById('nav-home').textContent = t.nav_home;
+      document.getElementById('nav-projects').textContent = t.nav_projects;
+      document.getElementById('nav-about').textContent = t.nav_about;
+
+      document.getElementById('projects-headline').textContent = t.projects_headline;
+      document.getElementById('proj-title').textContent = t.proj_title;
+      document.getElementById('proj-motivation').textContent = t.proj_motivation;
+      document.getElementById('proj-specific').textContent = t.proj_specific;
+      document.getElementById('proj-goal').textContent = t.proj_goal;
+
+      document.getElementById('videos-title').textContent = t.videos_title;
+      document.getElementById('video1-title').textContent = t.video1_title;
+      document.getElementById('video2-title').textContent = t.video2_title;
+      document.getElementById('video3-title').textContent = t.video3_title;
+
+      document.documentElement.setAttribute('lang', lang);
+      localStorage.setItem('proj_lang', lang);
+      buttons.forEach(b=>{
+        const active = b.dataset.lang === lang;
+        b.classList.toggle('active', active);
+        b.setAttribute('aria-selected', active ? 'true' : 'false');
+      });
+    }
+    buttons.forEach(b=>{
+      b.addEventListener('click', ()=> setLang(b.dataset.lang));
+    });
+
+    (function init(){
+      const saved = localStorage.getItem('proj_lang') || localStorage.getItem('cv_lang');
+      const browser = (navigator.language || 'de').slice(0,2);
+      const initial = saved || (['de','en','zh'].includes(browser) ? browser : 'de');
+      setLang(initial);
+    })();
+
+    (function preventSelfNav(){
+      const link = document.getElementById('nav-projects');
+      if (!link) return;
+      const here = (location.pathname.split('/').pop() || 'projects.html').toLowerCase();
+      const target = (link.getAttribute('href') || '').split('/').pop().toLowerCase();
+      if (!target || here === target) {
+        link.addEventListener('click', function(e){ e.preventDefault(); });
+      }
+    })();
+  </script>
+</body>
+</html>

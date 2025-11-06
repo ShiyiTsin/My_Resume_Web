@@ -1,0 +1,436 @@
+<!DOCTYPE html>
+<html lang="de">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>Über mich - Shiyi Qin</title>
+  <style>
+    :root{
+      --content-max: 1000px;
+      --side-gap: 10px;
+      --content-width: min(100vw - 2*var(--side-gap), var(--content-max));
+      --card-radius: 10px;
+      --card-border: #e0e0e0;
+      --ink: #1d2226;
+      --brand: #0a66c2;
+      --muted: #666;
+      --accent: #35557a;
+    }
+    html{ scroll-behavior: smooth; }
+    body{
+      display:flex; margin:0; min-height:100vh;
+      font-family:Arial, sans-serif; line-height:1.66; color:var(--ink);
+      background:#f3f2ef; padding-top:80px; padding-left:240px;
+      -webkit-font-smoothing:antialiased; -moz-osx-font-smoothing:grayscale;
+    }
+    .header-bar{
+      position:fixed; top:0; left:0; right:0; height:60px; background:#fff;
+      border-bottom:1px solid var(--card-border); box-shadow:0 2px 8px rgba(0,0,0,.08);
+      display:flex; align-items:center; justify-content:center; z-index:999; padding:0 20px;
+    }
+    .header-title{ color:var(--brand); font-size:clamp(22px,4.6vw,32px); font-weight:800; margin:0; letter-spacing:.5px; }
+
+    .lang-btn{
+      padding:8px 16px; border:none; border-radius:8px; background:transparent;
+      color:var(--brand); font-size:14px; font-weight:600; cursor:pointer;
+      transition:all .3s ease; border:2px solid transparent;
+    }
+    .lang-btn:hover{ background:rgba(10,102,194,.1); transform:translateY(-1px); }
+    .lang-btn.active{ background:var(--brand); color:#fff; border-color:var(--brand); box-shadow:0 2px 8px rgba(10,102,194,.3); }
+
+    .sidebar{
+      position:fixed; top:80px; left:20px; width:200px; background:rgba(40,62,74,.95);
+      border-radius:12px; padding:16px; box-shadow:0 4px 12px rgba(0,0,0,.15);
+      backdrop-filter:blur(10px); border:none; z-index:1000;
+      max-height:calc(100vh - 120px); overflow-y:auto;
+    }
+    .sidebar-menu{ list-style:none; padding:0; margin:0; display:flex; flex-direction:column; gap:8px; }
+    .sidebar-link{
+      color:#fff; text-decoration:none; padding:12px 16px; border-radius:8px; font-weight:600; display:block;
+      transition:all .3s ease; border:2px solid transparent;
+    }
+    .sidebar-link:hover{ background:rgba(255,255,255,.15); transform:translateX(4px); }
+    .sidebar-link.active{ background:#335d7e; border-color:rgba(255,255,255,.3); box-shadow:0 2px 8px rgba(51,93,126,.4); }
+
+    .language-selector { position: static; box-shadow: none; margin-bottom: 12px; }
+    .sidebar-lang {
+      display: flex; justify-content: space-between; gap: 6px;
+      background: rgba(255,255,255,.1); padding: 8px; border-radius: 8px;
+    }
+    .sidebar-lang .lang-btn {
+      flex: 1; padding: 8px 0; font-size: 13px; color: #fff;
+      border: 1px solid rgba(255,255,255,.25);
+    }
+    .sidebar-lang .lang-btn.active { background:#fff; color:#2b4a60; border-color:#fff; box-shadow:none; }
+
+    .main-content{ flex:1; padding:20px 1.5rem 2rem 4rem; }
+
+    section{
+      max-width:var(--content-width); width:100%; box-sizing:border-box;
+      background:#fff; border:1px solid var(--card-border); border-radius:var(--card-radius);
+      box-shadow:0 2px 8px rgba(0,0,0,.08); padding:36px 32px; margin:0 0 24px 0; position:relative;
+    }
+    .section-header{
+      margin:0 0 20px 0; color:var(--brand); font-size:24px; font-weight:700;
+      border-bottom:2px solid var(--brand); padding-bottom:10px;
+    }
+    h1{ color:var(--brand); font-size:30px; margin:0 0 8px; font-weight:800; }
+    p{ margin:8px 0; font-size:16.5px; }
+    .lead{ font-weight:600; color:#2a2a2a; }
+
+    .two-col{
+      display:grid; grid-template-columns: 1.2fr 0.8fr; gap:24px;
+    }
+    .pill-list{ display:flex; flex-wrap:wrap; gap:10px; padding:0; margin:8px 0 0; list-style:none; }
+    .pill-list li{ background:rgba(10,102,194,.08); color:var(--brand); border:1px solid rgba(10,102,194,.15);
+      padding:6px 10px; border-radius:999px; font-size:14px; }
+
+    .timeline { display:flex; flex-direction:column; gap:16px; }
+    .t-item { display:flex; gap:16px; }
+    .t-date { flex:0 0 160px; color:var(--muted); font-weight:600; }
+    .t-body { flex:1; }
+
+    .contact-info {
+      margin: 20px 0;
+    }
+    .contact-item {
+      margin: 12px 0;
+      display: flex;
+      align-items: center;
+      gap: 8px;
+    }
+    .contact-label {
+      font-weight: 600;
+      min-width: 80px;
+      color: var(--muted);
+    }
+    .contact-value {
+      color: var(--ink);
+    }
+    .contact-value a {
+      color: var(--brand);
+      text-decoration: none;
+    }
+    .contact-value a:hover {
+      text-decoration: underline;
+    }
+
+    @media (max-width:900px){
+      .two-col{ grid-template-columns: 1fr; }
+      .t-date{ flex-basis: 140px; }
+    }
+    @media (max-width:768px){
+      body{ flex-direction:column; padding-top:70px; padding-left:0; }
+      .sidebar{ position:relative; top:auto; left:auto; width:100%; max-height:none; margin:10px auto; }
+      .sidebar-menu{ flex-direction:row; flex-wrap:wrap; justify-content:center; gap:8px; }
+      .sidebar-link{ padding:10px 16px; font-size:14px; }
+      .main-content{ padding:16px 1.5rem; }
+      section{ max-width: calc(100vw - 2*var(--side-gap)); }
+      .contact-item {
+        flex-direction: column;
+        align-items: flex-start;
+        gap: 4px;
+      }
+      .contact-label {
+        min-width: auto;
+      }
+    }
+
+    @media print{
+      body{ padding:0; }
+      .header-bar, .sidebar{ display:none !important; }
+      .main-content{ padding:0; }
+      section{ box-shadow:none; border:1px solid #bbb; page-break-inside:avoid; }
+    }
+  </style>
+</head>
+<body>
+  <div class="header-bar">
+    <h1 class="header-title" id="page-title">Über mich</h1>
+  </div>
+
+  <nav class="sidebar" aria-label="Sections">
+    <div class="language-selector sidebar-lang" role="tablist" aria-label="Language switcher">
+      <button class="lang-btn active" data-lang="de" aria-selected="true">DE</button>
+      <button class="lang-btn" data-lang="en" aria-selected="false">EN</button>
+      <button class="lang-btn" data-lang="zh" aria-selected="false">中文</button>
+    </div>
+    <ul class="sidebar-menu">
+      <li class="sidebar-item"><a href="Resume.html" class="sidebar-link" id="nav-home">Startseite</a></li>
+      <li class="sidebar-item"><a href="Project.html" class="sidebar-link" id="nav-projects">Projekte</a></li>
+      <li class="sidebar-item"><a href="About_me.html" class="sidebar-link active" id="nav-about">Über mich</a></li>
+    </ul>
+  </nav>
+
+  <div class="main-content">
+    <section>
+      <div class="section-header" id="about-header">Über mich</div>
+      <div class="two-col">
+        <div>
+          <h1 id="about-title">Hallo, ich bin Shiyi!</h1>
+          <p class="lead" id="about-lead">
+            Ich studiere Informatik und Wirtschaftswissenschaften an der Universität Freiburg und begeistere mich für Softwareentwicklung, Datenverarbeitung und angewandte Forschung.
+          </p>
+          <p id="para-1"></p>
+          <p id="para-2"></p>
+          <p id="para-3"></p>
+          <p id="para-4"></p>
+          <p id="para-5"></p>
+        </div>
+
+        <div>
+          <div class="section-header" style="margin-top:0" id="facts-header">Kurz & knapp</div>
+          <ul class="pill-list" id="facts-list"></ul>
+
+          <div class="section-header" style="margin-top:18px" id="skills-header">Kernkompetenzen</div>
+          <ul class="pill-list" id="skills-list"></ul>
+        </div>
+      </div>
+    </section>
+    
+    <section>
+      <div class="section-header" id="timeline-header">Werdegänge</div>
+      <div class="timeline">
+        <div class="t-item">
+          <div class="t-date" id="edu-date">Seit 2023</div>
+          <div class="t-body">
+            <strong id="edu-title">Universität Freiburg</strong>
+            <p id="edu-note">Bachelor of Science, Informatik und Wirtschaftswissenschaften</p>
+          </div>
+        </div>
+        <div class="t-item">
+          <div class="t-date" id="proj-date">2024</div>
+          <div class="t-body">
+            <strong id="proj-title">Python-Projekt: Gestenerkennung mit 4D-Scandaten</strong>
+            <p id="proj-note">Entwicklung eines Algorithmus zur Erkennung von Kopf- und Gesichtsbewegungen</p>
+          </div>
+        </div>
+        <div class="t-item">
+          <div class="t-date" id="intern-date">2022</div>
+          <div class="t-body">
+            <strong id="intern-title">Praktikum bei Sinopec</strong>
+            <p id="intern-note">Sicherheitskontrollen auf Bohrplattformen, Qualitätssicherung</p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section>
+      <div class="section-header" id="contact-header">Kontaktdaten</div>      
+      <div class="contact-info">
+        <div class="contact-item">
+          <span class="contact-label">Telefon:</span>
+          <span class="contact-value"><a href="tel:+4917641521499" id="contact-phone">+49 17641521499</a></span>
+        </div>
+        <div class="contact-item">
+          <span class="contact-label">Email:</span>
+          <span class="contact-value"><a href="mailto:shiyiqin18@gmail.com" id="contact-email">shiyiqin18@gmail.com</a></span>
+        </div>
+        <div class="contact-item">
+          <span class="contact-label">LinkedIn:</span>
+          <span class="contact-value"><a href="#" id="contact-linkedin">Mein LinkedIn Profil</a></span>
+        </div>
+        <div class="contact-item">
+          <span class="contact-label">Adresse:</span>
+          <span class="contact-value" id="contact-address">Shiyi Qin, Güterhallenstr. 13, 79106 Freiburg im Breisgau, Deutschland</span>
+        </div>
+      </div>
+    </section>
+  </div>
+
+  <script>
+    const copy = {
+      de: {
+        page_title: "Lebenslauf",
+        nav_home: "Startseite", 
+        nav_projects: "Projekte", 
+        nav_about: "Über mich", 
+        nav_contact: "Kontakt",
+        
+        about_header: "Über mich & Kontakt",
+        about_title: "Hallo, ich bin Shiyi!",
+        about_lead: "Ich studiere Informatik und Wirtschaftswissenschaften an der Universität Freiburg und begeistere mich für Softwareentwicklung, Datenverarbeitung und angewandte Forschung.",
+        
+        para_1: "Mein Interesse an praxisnaher Forschung hat mich zur Informatik geführt. Aktuell suche ich eine Werkstudentenstelle oder HiWi-Position, bei der ich meine theoretischen Kenntnisse in realen Projekten einbringen und vertiefen kann.",
+        para_2: "Im letzten Semester habe ich ein eigenständiges Python-Projekt umgesetzt: Mit 4D-Scandaten entwickelte ich eine Lösung zur Erkennung von Kopf- und Gesichtsbewegungen. Dabei sammelte ich wertvolle Erfahrungen in Datenverarbeitung und Algorithmenentwicklung – und erlebte, wie bereichernd die Anwendung meines Wissens in einer echten Forschungsumgebung ist.",
+        para_3: "Neben Python beherrsche ich C++ und gängige Office-Programme. Ich bin lernbereit, aufgeschlossen für neue Technologien und möchte mich praktisch weiterentwickeln.",
+        para_4: "In meinem Praktikum bei Sinopec verantwortete ich Sicherheitskontrollen auf Bohrplattformen. Diese Erfahrung unterstrich die Bedeutung von Verantwortungsbewusstsein und technischem Know-how.",
+        para_5: "Die Arbeit in der traditionellen Energiebranche sensibilisierte mich für die Energiewende. Ich interessiere mich besonders für erneuerbare Energien und Klimaneutralität und möchte mein Wissen in allen Zukunftsfelder gezielt einsetzen. Über eine Möglichkeit, in Ihrem Team mitzuwirken, würde ich mich sehr freuen!",
+        
+        facts_header: "Kurz & knapp",
+        facts: ["Gesucht: HiWi, Werkstudent", "Start: Sofort", "Verfügbarkeit: ≥ 1 Semester", "Ort: Remote/Hybrid vorzugsweise"],
+        
+        skills_header: "Kernkompetenzen",
+        skills: ["Python · NumPy · Open3D", "C++", "Datenbereinigung & -analyse", "Heatmap-Generierung", "Dokumentation / Office", "Algorithmenentwicklung"],
+        
+        timeline_header: "Werdegänge",
+        edu_date: "Seit 2023",
+        edu_title: "Universität Freiburg",
+        edu_note: "Bachelor of Science, Informatik und Wirtschaftswissenschaften",
+        proj_date: "2024",
+        proj_title: "Python-Projekt: Gesichtserkennung mit 4D-Scandaten",
+        proj_note: "Entwicklung eines Algorithmus zur Erkennung von Kopf- und Gesichtsbewegungen",
+        intern_date: "2024",
+        intern_title: "Praktikum bei Sinopec",
+        intern_note: "Sicherheitskontrollen auf Bohrplattformen, Qualitätssicherung",
+        
+        contact_header: "Kontaktdaten",
+        contact_phone: "+49 17641521499",
+        contact_email: "shiyiqin18@gmail.com",
+        contact_linkedin: "Mein LinkedIn Profil",
+        contact_address: "Shiyi Qin, Güterhallenstr. 13, 79106 Freiburg im Breisgau, Deutschland",
+      },
+      en: {
+        page_title: "Resume",
+        nav_home: "Home", 
+        nav_projects: "Projects", 
+        nav_about: "About Me", 
+        nav_contact: "Contact",
+        
+        about_header: "About Me & Contact",
+        about_title: "Hi, I'm Shiyi!",
+        about_lead: "I study Computer Science and Economics at the University of Freiburg, with a strong interest in software development, data processing, and applied research.",
+        
+        para_1: "My interest in hands-on research led me to computer science. I'm currently seeking a working student position or research assistant role where I can apply and deepen my theoretical knowledge in real-world projects.",
+        para_2: "Last semester, I implemented an independent Python project: using 4D scan data, I developed a solution for recognizing head and facial movements. This provided me with valuable experience in data processing and algorithm development – and showed me how rewarding it is to apply my knowledge in a genuine research environment.",
+        para_3: "Besides Python, I'm proficient in C++ and common office software. I'm eager to learn, open to new technologies, and looking to develop my practical skills.",
+        para_4: "During my internship at Sinopec, I was responsible for safety inspections on drilling platforms. This experience highlighted the importance of responsibility and technical expertise.",
+        para_5: "Working in the traditional energy sector made me aware of the energy transition. I'm particularly interested in renewable energy and climate neutrality and would like to strategically apply my knowledge in this future-oriented field. I would be delighted about an opportunity to contribute to your team!",
+        
+        facts_header: "At a Glance",
+        facts: ["Seeking: Student Assistant, Working Student", "Start: Immediately", "Availability: ≥ 1 semester", "Location: Remote/Hybrid preferred"],
+        
+        skills_header: "Core Skills",
+        skills: ["Python · NumPy · Open3D", "C++", "JavaScript· HTML · CSS", "Data Cleaning & Analysis", "Heatmap Generation", "Documentation / Office", "Algorithm Development"],
+        
+        timeline_header: "Background",
+        edu_date: "Since 2023",
+        edu_title: "University of Freiburg",
+        edu_note: "Bachelor of Science, Computer Science and Economics",
+        proj_date: "2024",
+        proj_title: "Python Project: Facial Recognition with 4D Scan Data",
+        proj_note: "Developed an algorithm for detecting head and facial movements",
+        intern_date: "2024",
+        intern_title: "Internship at Sinopec",
+        intern_note: "Safety inspections on drilling platforms, quality assurance",
+        
+        contact_header: "Contact Details",
+        contact_phone: "+49 17641521499",
+        contact_email: "shiyiqin18@gmail.com",
+        contact_linkedin: "My LinkedIn Profile",
+        contact_address: "Shiyi Qin, Güterhallenstr. 13, 79106 Freiburg im Breisgau, Germany",
+      },
+      zh: {
+        page_title: "个人简历",
+        nav_home: "首页", 
+        nav_projects: "项目", 
+        nav_about: "关于我", 
+        nav_contact: "联系方式",
+        
+        about_header: "关于我 & 联系方式",
+        about_title: "你好，我是 Shiyi!",
+        about_lead: "我在弗赖堡大学就读计算机科学与经济学，对软件开发、数据处理和应用研究有着浓厚兴趣。",
+        
+        para_1: "对实践性研究的兴趣让我选择了计算机科学。目前我正在寻找学生助理或Working Student职位，希望能够在实际项目中应用和深化我的理论知识。",
+        para_2: "上学期我完成了一个独立的Python项目：利用4D扫描数据，我开发了一个识别头部与面部运动的解决方案。这让我在数据处理和算法开发方面积累了宝贵经验，并让我体会到在真实研究环境中应用知识的成就感。",
+        para_3: "除了Python，我还熟练掌握C++和常用办公软件。我学习意愿强，对新技术持开放态度，并希望在实践中不断提升自己。",
+        para_4: "在中国石化的实习期间，我负责钻井平台的安全检查工作。这段经历让我深刻认识到责任心和专业技术的重要性。",
+        para_5: "传统能源行业的工作经历让我对能源转型有了更深的认识。我对可再生能源和气候中和领域特别感兴趣，希望在所有面向未来的领域中有针对性地运用我的知识。如有机会加入您的团队，我将倍感荣幸！",
+        
+        facts_header: "基本信息",
+        facts: ["求职意向：学生助理、Working Student", "可开始时间：立即", "可用时长：≥ 1学期", "工作地点：远程/混合办公优先"],
+        
+        skills_header: "核心技能",
+        skills: ["Python · NumPy · Open3D", "C++", "JavaScript· HTML · CSS", "数据分析", "热力图生成", "应用办公", "算法开发"],
+        
+        timeline_header: "经历背景",
+        edu_date: "2023年至今",
+        edu_title: "弗赖堡大学",
+        edu_note: "计算机科学与经济学 理学士",
+        proj_date: "2024年",
+        proj_title: "Python项目：基于4D扫描数据的面部识别",
+        proj_note: "开发用于检测头部和面部运动的算法",
+        intern_date: "2024年",
+        intern_title: "中国石化实习",
+        intern_note: "钻井平台安全检查，质量保证",
+        
+        contact_header: "联系方式",
+        contact_phone: "+49 17641521499",
+        contact_email: "shiyiqin18@gmail.com",
+        contact_linkedin: "我的LinkedIn资料",
+        contact_address: "Shiyi Qin, Güterhallenstr. 13, 79106 弗赖堡，德国",
+      }
+    };
+
+    const $ = (id)=>document.getElementById(id);
+
+    function render(lang){
+      const t = copy[lang] || copy.de;
+
+      $('page-title').textContent = t.page_title;
+      $('nav-home').textContent = t.nav_home;
+      $('nav-projects').textContent = t.nav_projects;
+      $('nav-about').textContent = t.nav_about;
+
+      $('about-header').textContent = t.about_header;
+      $('about-title').textContent = t.about_title;
+      $('about-lead').textContent  = t.about_lead;
+      $('para-1').textContent = t.para_1;
+      $('para-2').textContent = t.para_2;
+      $('para-3').textContent = t.para_3;
+      $('para-4').textContent = t.para_4;
+      $('para-5').textContent = t.para_5;
+
+      const fillPills = (elId, arr)=>{
+        const el = $(elId); el.innerHTML = "";
+        (arr||[]).forEach(x=>{
+          const li = document.createElement('li');
+          li.textContent = x; el.appendChild(li);
+        });
+      };
+      $('facts-header').textContent = t.facts_header;
+      $('skills-header').textContent = t.skills_header;
+      fillPills('facts-list', t.facts);
+      fillPills('skills-list', t.skills);
+
+      $('timeline-header').textContent = t.timeline_header;
+      $('edu-date').textContent = t.edu_date;
+      $('edu-title').textContent = t.edu_title;
+      $('edu-note').textContent = t.edu_note;
+      $('proj-date').textContent = t.proj_date;
+      $('proj-title').textContent = t.proj_title;
+      $('proj-note').textContent = t.proj_note;
+      $('intern-date').textContent = t.intern_date;
+      $('intern-title').textContent = t.intern_title;
+      $('intern-note').textContent = t.intern_note;
+
+      $('contact-header').textContent = t.contact_header;
+      $('contact-phone').textContent = t.contact_phone;
+      $('contact-phone').href = 'tel:' + t.contact_phone.replace(/\s/g, '');
+      $('contact-email').textContent = t.contact_email;
+      $('contact-email').href = 'mailto:' + t.contact_email;
+      $('contact-linkedin').textContent = t.contact_linkedin;
+      $('contact-address').textContent = t.contact_address;
+
+      document.documentElement.setAttribute('lang', lang);
+      localStorage.setItem('about_lang', lang);
+      document.querySelectorAll('.lang-btn').forEach(b=>{
+        const active = b.dataset.lang === lang;
+        b.classList.toggle('active', active);
+        b.setAttribute('aria-selected', active ? 'true' : 'false');
+      });
+    }
+
+    document.querySelectorAll('.lang-btn').forEach(b=>{
+      b.addEventListener('click', ()=> render(b.dataset.lang));
+    });
+
+    (function init(){
+      const saved = localStorage.getItem('about_lang') || localStorage.getItem('proj_lang') || localStorage.getItem('cv_lang');
+      const browser = (navigator.language || 'de').slice(0,2);
+      const initial = saved || (['de','en','zh'].includes(browser) ? browser : 'de');
+      render(initial);
+    })();
+  </script>
+</body>
+</html>
